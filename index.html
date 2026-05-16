@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftML - Mobile Legends Top Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .hero-bg {
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+                  url('https://images.unsplash.com/photo-1616588587683-3b6c6e5f5e0e?w=1920') center/cover;
+    }
+    .card-hover:hover { transform: translateY(-10px); }
+  </style>
+</head>
+<body class="bg-gray-950 text-white">
+
+  <!-- Navbar -->
+  <nav class="bg-black sticky top-0 z-50 border-b border-yellow-500/30">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-bolt text-4xl text-yellow-400"></i>
+        <h1 class="text-3xl font-bold">Swift<span class="text-yellow-400">ML</span></h1>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://wa.me/85512345678" target="_blank" class="flex items-center gap-2 bg-green-500 text-black px-5 py-2 rounded-full font-semibold hover:bg-green-600">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg h-screen flex items-center text-center">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl md:text-6xl font-bold mb-4">Instant MLBB Diamonds</h2>
+      <p class="text-2xl text-gray-300 mb-10">Fast Delivery • Best Price • Trusted Service</p>
+      <a href="#shop" class="bg-yellow-400 text-black text-xl font-bold px-12 py-5 rounded-2xl inline-block hover:bg-yellow-300">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Diamond Packages</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="diamond-grid"></div>
+    </div>
+  </section>
+
+  <!-- Payment Methods -->
+  <section class="py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-center text-2xl font-semibold mb-8">We Accept</h3>
+      <div class="flex flex-wrap justify-center gap-8 text-4xl">
+        <i class="fa-brands fa-cc-visa text-blue-500"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <span class="text-green-500 font-bold">ABA</span>
+        <span class="text-green-500 font-bold">Wing</span>
+        <span class="text-green-500 font-bold">TrueMoney</span>
+        <span>USDT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50">
+    <div class="bg-gray-900 rounded-3xl p-8 max-w-lg w-full mx-4">
+      <h3 class="text-2xl font-bold mb-6">Complete Your Order</h3>
+
+      <div id="selected-pack" class="bg-gray-800 p-5 rounded-2xl mb-6 text-xl"></div>
+
+      <div class="space-y-5">
+        <div>
+          <label class="block mb-2 text-gray-400">User ID</label>
+          <input id="user-id" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4 focus:border-yellow-400 outline-none" placeholder="Your ML User ID">
+        </div>
+        <div>
+          <label class="block mb-2 text-gray-400">Zone ID</label>
+          <input id="zone-id" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4 focus:border-yellow-400 outline-none" placeholder="12345">
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <p class="font-semibold mb-3">Choose Payment Method</p>
+        <div class="grid grid-cols-2 gap-3" id="payment-options">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <div class="mt-8 flex gap-4">
+        <button onclick="closeModal()" class="flex-1 py-4 border border-gray-600 rounded-2xl">Cancel</button>
+        <button onclick="submitOrder()" class="flex-1 py-4 bg-yellow-400 text-black font-bold rounded-2xl">Confirm & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
