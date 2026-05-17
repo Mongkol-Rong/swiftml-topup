@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftML - Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold">Admin Panel <span class="text-yellow-400">- Orders</span></h1>
+      <button onclick="logout()" class="bg-red-600 px-5 py-2 rounded-xl">Logout</button>
+    </div>
+
+    <div class="bg-gray-900 rounded-3xl p-6">
+      <table class="w-full" id="orders-table">
+        <thead>
+          <tr class="border-b border-gray-700">
+            <th class="text-left py-4">Date</th>
+            <th class="text-left py-4">Package</th>
+            <th class="text-left py-4">User ID</th>
+            <th class="text-left py-4">Zone ID</th>
+            <th class="text-left py-4">Price</th>
+            <th class="text-left py-4">Status</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body" class="text-gray-300"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Simple password protection (change this password!)
+    const ADMIN_PASSWORD = "admin123"; 
+
+    function checkAuth() {
+      const pass = prompt("Enter Admin Password:");
+      if (pass !== ADMIN_PASSWORD) {
+        alert("Wrong password!");
+        window.location.href = "index.html";
+      }
+    }
+
+    let orders = JSON.parse(localStorage.getItem('ml_orders')) || [];
+
+    function renderOrders() {
+      const tbody = document.getElementById('orders-body');
+      tbody.innerHTML = orders.map((order, index) => `
+        <tr class="border-b border-gray-800 hover:bg-gray-800">
+          <td class="py-4">${order.date}</td>
+          <td class="py-4 font-semibold">${order.package}</td>
+          <td class="py-4">${order.userId}</td>
+          <td class="py-4">${order.zoneId}</td>
+          <td class="py-4">$${order.price}</td>
+          <td class="py-4">
+            <span class="bg-green-500/20 text-green-400 px-4 py-1 rounded-full text-sm">Pending</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function logout() {
+      if (confirm("Logout from admin?")) {
+        window.location.href = "index.html";
+      }
+    }
+
+    // Initialize
+    checkAuth();
+    renderOrders();
+  </script>
+</body>
+</html>
